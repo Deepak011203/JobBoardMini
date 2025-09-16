@@ -9,7 +9,7 @@ import RegisterForm from './components/auth/RegisterForm';
 // import Dashboard from './components/employee/Dashboard';
 import JobApplication from './components/employee/JobApplication';
 import AppliedJobs from './components/employee/AppliedJobs';
-import AdminDashboard from './components/admin/AdminDashboard'; // ✅ KEEP THIS
+import AdminDashboard from './components/admin/AdminDashboard'; //  KEEP THIS
 import JobForm from './components/admin/JobForm';
 import ApplicationsList from './components/admin/ApplicationList';
 import Home from './pages/Home';
@@ -17,7 +17,7 @@ import Jobs from './pages/Jobs';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import EmployeeDashboard from './pages/EmployeeDashboard';
-// ❌ Removed duplicate: import AdminDashboard from './pages/AdminDashboard';
+//  Removed duplicate: import AdminDashboard from './pages/AdminDashboard';
 import { jobs, users, applications } from './data/mockData';
 import './App.css';
 // import Dashboard from './components/employee/Dashboard';
@@ -222,6 +222,7 @@ function App() {
                 />
               } 
             />
+            {/* Employee Dashboard (protected) */}
             <Route 
               path="/dashboard" 
               element={
@@ -236,6 +237,7 @@ function App() {
                 </ProtectedRoute>
               } 
             />
+            {/* Admin Dashboard (protected) */}
             <Route 
               path="/admin" 
               element={
@@ -252,6 +254,8 @@ function App() {
                 </ProtectedRoute>
               } 
             />
+            {/* Catch-all redirect */}
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
         
