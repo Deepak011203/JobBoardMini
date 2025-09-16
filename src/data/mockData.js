@@ -44,6 +44,17 @@ export const jobs = [
     postedDate: "2025-09-10",
     status: "Closed",
     website: "https://www.wipro.com"
+  },
+  {
+    id: 5,
+    title: "UI/UX Designer",
+    company: "Wipro",
+    location: "Chennai",
+    type: "Contract",
+    description: "Design user-friendly interfaces and improve UX.",
+    postedDate: "2025-09-10",
+    status: "Closed",
+    website: "https://www.wipro.com"
   }
   // Add more job objects
 ];
