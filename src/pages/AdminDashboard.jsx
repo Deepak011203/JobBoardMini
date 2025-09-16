@@ -4,6 +4,7 @@ import { Plus } from 'lucide-react';
 import AdminDashboard from '../components/admin/AdminDashboard';
 import ApplicationsList from '../components/admin/ApplicationsList';
 import JobForm from '../components/admin/JobForm';
+import JobCard from '../components/common/JobCard';
 
 const AdminDashboardPage = ({ users, jobs, applications, onAddJob, onEditJob, onDeleteJob, darkMode }) => {
   const [showJobForm, setShowJobForm] = useState(false);

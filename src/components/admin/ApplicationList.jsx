@@ -13,12 +13,10 @@ const ApplicationsList = ({ applications, jobs, users, darkMode }) => {
   };
 
   const handleDownloadResume = (application) => {
-    // In a real app, this would download the resume file
     alert(`Downloading resume for application #${application.id}`);
   };
 
   const handleViewDetails = (application) => {
-    // In a real app, this would show application details
     alert(`Viewing details for application #${application.id}`);
   };
 
