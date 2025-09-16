@@ -9,7 +9,7 @@ import RegisterForm from './components/auth/RegisterForm';
 import Dashboard from './components/employee/Dashboard';
 import JobApplication from './components/employee/JobApplication';
 import AppliedJobs from './components/employee/AppliedJobs';
-import AdminDashboard from './components/admin/AdminDashboard';
+import AdminDashboard from './components/admin/AdminDashboard'; // ✅ KEEP THIS
 import JobForm from './components/admin/JobForm';
 import ApplicationsList from './components/admin/ApplicationList';
 import Home from './pages/Home';
@@ -17,7 +17,7 @@ import Jobs from './pages/Jobs';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import EmployeeDashboard from './pages/EmployeeDashboard';
-import AdminDashboard from './pages/AdminDashboard';
+// ❌ Removed duplicate: import AdminDashboard from './pages/AdminDashboard';
 import { jobs, users, applications } from './data/mockData';
 import './App.css';
 // import Dashboard from './components/employee/Dashboard';
@@ -60,21 +60,19 @@ function App() {
     }
   }, [darkMode]);
 
-  // ========== MISSING FUNCTIONS ADDED BELOW ==========
-
+  // Logout
   const handleLogout = () => {
     setUser(null);
     localStorage.removeItem('user');
   };
 
+  // Login
   const handleLogin = (email, password) => {
     setLoading(true);
     setError('');
     
-    // Simulate API call
     setTimeout(() => {
       const foundUser = appState.users.find(u => u.email === email && u.password === password);
-      
       if (foundUser) {
         setUser(foundUser);
         localStorage.setItem('user', JSON.stringify(foundUser));
@@ -82,19 +80,17 @@ function App() {
       } else {
         setError('Invalid email or password');
       }
-      
       setLoading(false);
     }, 1000);
   };
 
+  // Register
   const handleRegister = (userData) => {
     setLoading(true);
     setError('');
     
-    // Simulate API call
     setTimeout(() => {
       const emailExists = appState.users.some(u => u.email === userData.email);
-      
       if (emailExists) {
         setError('Email already exists');
       } else {
@@ -117,11 +113,11 @@ function App() {
         localStorage.setItem('user', JSON.stringify(newUser));
         setError('');
       }
-      
       setLoading(false);
     }, 1000);
   };
 
+  // Apply for job
   const handleApply = (jobId, coverLetter, resume) => {
     const newApplication = {
       id: Math.max(...appState.applications.map(a => a.id), 0) + 1,
@@ -141,6 +137,7 @@ function App() {
     alert('Application submitted successfully!');
   };
 
+  // Add job
   const handleAddJob = (jobData) => {
     const newJob = {
       id: Math.max(...appState.jobs.map(j => j.id)) + 1,
@@ -154,6 +151,7 @@ function App() {
     }));
   };
 
+  // Edit job
   const handleEditJob = (jobId, jobData) => {
     setAppState(prev => ({
       ...prev,
@@ -163,6 +161,7 @@ function App() {
     }));
   };
 
+  // Delete job
   const handleDeleteJob = (jobId) => {
     setAppState(prev => ({
       ...prev,
@@ -170,8 +169,6 @@ function App() {
       applications: prev.applications.filter(app => app.jobId !== jobId)
     }));
   };
-
-  // ========== END OF MISSING FUNCTIONS ==========
 
   const userApplications = appState.applications.filter(app => app.userId === user?.id);
 
