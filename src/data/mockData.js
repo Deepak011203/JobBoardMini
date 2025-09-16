@@ -3,14 +3,48 @@ export const jobs = [
   {
     id: 1,
     title: "Frontend Developer",
-    company: "Tech Solutions Inc.",
+    company: "Liradolf Information Technologies",
     location: "Remote",
     type: "Full-time",
     description: "We are looking for a skilled Frontend Developer...",
     requirements: "React, JavaScript, HTML, CSS",
     postedDate: "2023-10-15",
-    status: "Active"
+    status: "Active",
+    website:"https://liradolf.com/"
   },
+  {
+    id: 2,
+    title: "Frontend Developer",
+    company: "Infosys",
+    location: "Bangalore",
+    type: "Full-time",
+    description: "Work on React applications with a talented team.",
+    postedDate: "2025-09-15",
+    status: "Active",
+    website: "https://www.infosys.com"
+  },
+   {
+    id: 3,
+    title: "Backend Engineer",
+    company: "TCS",
+    location: "Hyderabad",
+    type: "Full-time",
+    description: "Build scalable backend services in Node.js.",
+    postedDate: "2025-09-14",
+    status: "Active",
+    website: "https://www.tcs.com"
+  },
+  {
+    id: 4,
+    title: "UI/UX Designer",
+    company: "Wipro",
+    location: "Chennai",
+    type: "Contract",
+    description: "Design user-friendly interfaces and improve UX.",
+    postedDate: "2025-09-10",
+    status: "Closed",
+    website: "https://www.wipro.com"
+  }
   // Add more job objects
 ];
 

@@ -40,12 +40,12 @@ const JobCard = ({ job, onApply, onEdit, onDelete, userRole, darkMode }) => {
       
       <Card.Footer className={`d-flex justify-content-between ${darkMode ? 'bg-secondary' : ''}`}>
         
-        {/* 🔥 Modified: "View Details" now opens job.website in a new browser tab */}
+        {/*  Modified: "View Details" now opens job.website in a new browser tab */}
         <Button
           variant="outline-primary"
           size="sm"
           onClick={() => window.open(job.website, "_blank")}
-          disabled={!job.website} // ✅ Disable button if website not provided
+          disabled={!job.website} //  Disable button if website not provided
         >
           <ExternalLink size={16} className="me-1" /> View Details
         </Button>
@@ -58,11 +58,11 @@ const JobCard = ({ job, onApply, onEdit, onDelete, userRole, darkMode }) => {
         
         {userRole === 'admin' && (
           <div>
-            {/* ✅ Edit functionality calls parent openEditForm */}
+            {/* Edit functionality calls parent openEditForm */}
             <Button variant="outline-warning" size="sm" className="me-2" onClick={() => onEdit(job)}>
               Edit
             </Button>
-            {/* ✅ Delete functionality calls parent handleDeleteJob */}
+            {/* Delete functionality calls parent handleDeleteJob */}
             <Button variant="outline-danger" size="sm" onClick={() => onDelete(job.id)}>
               Delete
             </Button>
