@@ -1,46 +1,45 @@
 import React from 'react';
 import { Row, Col, Card, Badge } from 'react-bootstrap';
 import { Briefcase, CheckCircle, Clock, User } from 'lucide-react';
-// ✅ Added chart imports
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 
-const Dashboard = ({ user, applications, jobs, darkMode }) => {
+// ✅ Import recharts
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+
+// ✅ Add safe defaults for props to prevent undefined errors
+const Dashboard = ({ user = {}, applications = [], jobs = [], darkMode }) => {
+  // ✅ Safeguard: always work with arrays
   const pendingApps = applications.filter(app => app.status === 'Pending').length;
   const acceptedApps = applications.filter(app => app.status === 'Accepted').length;
-  const rejectedApps = applications.filter(app => app.status === 'Rejected').length; // ✅ Added rejected count
-  const totalApps = applications.length;
 
   const recentApplications = applications.slice(0, 3);
 
-  // ✅ Chart data
+  // ✅ Data for BarChart
   const chartData = [
-    { name: 'Total', value: totalApps },
+    { name: 'Total', value: applications.length },
     { name: 'Pending', value: pendingApps },
-    { name: 'Accepted', value: acceptedApps },
-    { name: 'Rejected', value: rejectedApps }
+    { name: 'Accepted', value: acceptedApps }
   ];
 
   return (
     <div>
       <div className="d-flex justify-content-between align-items-center mb-4">
-        <h2>Employee Dashboard</h2>
+        <h2>{user.role === "admin" ? "Admin Dashboard" : "Employee Dashboard"}</h2>
         <Badge bg="primary" className="fs-6 p-2">
-          <User size={16} className="me-1" /> {user.name}
+          <User size={16} className="me-1" /> {user.name || "Guest"}
         </Badge>
       </div>
-      
-      {/* ✅ Summary Cards */}
+
       <Row className="mb-4">
         <Col md={4} className="mb-3">
           <Card className={`text-center h-100 ${darkMode ? 'bg-dark text-light' : ''}`}>
             <Card.Body>
               <Briefcase size={36} className="text-primary mb-2" />
-              <h3>{totalApps}</h3>
+              <h3>{applications.length}</h3>
               <Card.Title>Total Applications</Card.Title>
             </Card.Body>
           </Card>
         </Col>
-        
+
         <Col md={4} className="mb-3">
           <Card className={`text-center h-100 ${darkMode ? 'bg-dark text-light' : ''}`}>
             <Card.Body>
@@ -50,7 +49,7 @@ const Dashboard = ({ user, applications, jobs, darkMode }) => {
             </Card.Body>
           </Card>
         </Col>
-        
+
         <Col md={4} className="mb-3">
           <Card className={`text-center h-100 ${darkMode ? 'bg-dark text-light' : ''}`}>
             <Card.Body>
@@ -62,29 +61,6 @@ const Dashboard = ({ user, applications, jobs, darkMode }) => {
         </Col>
       </Row>
 
-      {/* ✅ Added Bar Chart Section */}
-      <Row className="mb-4">
-        <Col>
-          <Card className={darkMode ? 'bg-dark text-light' : ''}>
-            <Card.Header>
-              <h5 className="mb-0">Applications Overview</h5>
-            </Card.Header>
-            <Card.Body>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="name" />
-                  <YAxis />
-                  <Tooltip />
-                  <Bar dataKey="value" fill="#8884d8" /> {/* ✅ Chart bar */}
-                </BarChart>
-              </ResponsiveContainer>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
-      
-      {/* ✅ Recent Applications List */}
       <Row>
         <Col md={8}>
           <Card className={darkMode ? 'bg-dark text-light' : ''}>
@@ -114,26 +90,29 @@ const Dashboard = ({ user, applications, jobs, darkMode }) => {
                   })}
                 </div>
               ) : (
-                <p className="text-muted">You haven't applied to any jobs yet.</p>
+                <p className="text-muted">No applications yet.</p>
               )}
             </Card.Body>
           </Card>
         </Col>
-        
+
+        {/* ✅ Add Bar Chart for visualization */}
         <Col md={4}>
           <Card className={darkMode ? 'bg-dark text-light' : ''}>
             <Card.Header>
-              <h5 className="mb-0">Quick Actions</h5>
+              <h5 className="mb-0">Application Stats</h5>
             </Card.Header>
-            <Card.Body>
-              <div className="d-grid gap-2">
-                <a href="/jobs" className="btn btn-primary">
-                  Browse Jobs
-                </a>
-                <a href="/applications" className="btn btn-outline-primary">
-                  View All Applications
-                </a>
-              </div>
+            {/* ✅ Force height so recharts doesn’t throw zero height error */}
+            <Card.Body style={{ height: "300px" }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={chartData}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="name" />
+                  <YAxis />
+                  <Tooltip />
+                  <Bar dataKey="value" fill="#8884d8" />
+                </BarChart>
+              </ResponsiveContainer>
             </Card.Body>
           </Card>
         </Col>
