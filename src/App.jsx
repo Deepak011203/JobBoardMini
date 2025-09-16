@@ -6,7 +6,7 @@ import JobCard from './components/common/JobCard';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import LoginForm from './components/auth/LoginForm';
 import RegisterForm from './components/auth/RegisterForm';
-import Dashboard from './components/employee/Dashboard';
+// import Dashboard from './components/employee/Dashboard';
 import JobApplication from './components/employee/JobApplication';
 import AppliedJobs from './components/employee/AppliedJobs';
 import AdminDashboard from './components/admin/AdminDashboard'; // ✅ KEEP THIS
