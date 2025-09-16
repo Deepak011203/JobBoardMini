@@ -1,0 +1,20 @@
+:root {
+  --primary-color: #3b82f6;
+  --secondary-color: #64748b;
+  --dark-color: #1e293b;
+  --light-color: #f8fafc;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+.dark-mode {
+  background-color: var(--dark-color);
+  color: var(--light-color);
+}
+
+.light-mode {
+  background-color: var(--light-color);
+  color: var(--dark-color);
+}
