@@ -95,7 +95,7 @@ function App() {
         setError('Email already exists');
       } else {
         const newUser = {
-          id: Math.max(...appState.users.map(u => u.id)) + 1,
+          id: Math.max(...appState.users.map(u => u.id), 0) + 1,
           email: userData.email,
           password: userData.password,
           role: 'employee',
@@ -140,7 +140,7 @@ function App() {
   // Add job
   const handleAddJob = (jobData) => {
     const newJob = {
-      id: Math.max(...appState.jobs.map(j => j.id)) + 1,
+      id: Math.max(...appState.jobs.map(j => j.id), 0) + 1,
       ...jobData,
       postedDate: new Date().toISOString().split('T')[0]
     };
@@ -155,21 +155,22 @@ function App() {
   const handleEditJob = (jobId, jobData) => {
     setAppState(prev => ({
       ...prev,
-      jobs: prev.jobs.map(job => 
+      jobs: prev.jobs.map(job =>
         job.id === jobId ? { ...job, ...jobData } : job
       )
     }));
   };
 
   // Delete job
-  const handleDeleteJob = (jobId) => {
-    setAppState(prev => ({
-      ...prev,
-      jobs: prev.jobs.filter(job => job.id !== jobId),
-      applications: prev.applications.filter(app => app.jobId !== jobId)
-    }));
+   const handleDeleteJob = (jobId) => {
+    if (window.confirm('Are you sure you want to delete this job?')) { 
+      setAppState(prev => ({
+        ...prev,
+        jobs: prev.jobs.filter(job => job.id !== jobId),
+        applications: prev.applications.filter(app => app.jobId !== jobId)
+      }));
+    }
   };
-
   const userApplications = appState.applications.filter(app => app.userId === user?.id);
 
   return (
@@ -192,8 +193,10 @@ function App() {
                   jobs={appState.jobs} 
                   user={user} 
                   onApply={handleApply}
-                  onEdit={() => {}}
-                  onDelete={() => {}}
+                  onEdit={(job) => {
+                    alert(`Edit job: ${job.title}`); 
+                  }}
+                  onDelete={(jobId) => handleDeleteJob(jobId)}
                   darkMode={darkMode}
                 />
               } 
@@ -247,7 +250,7 @@ function App() {
                     jobs={appState.jobs} 
                     applications={appState.applications} 
                     onAddJob={handleAddJob}
-                    onEditJob={handleEditJob}
+                    onEditJob={handleEditJob}   
                     onDeleteJob={handleDeleteJob}
                     darkMode={darkMode}
                   />

@@ -3,18 +3,18 @@ export const jobs = [
   {
     id: 1,
     title: "Frontend Developer",
-    company: "Liradolf Information Technologies",
+    company: "CGI",
     location: "Remote",
     type: "Full-time",
     description: "We are looking for a skilled Frontend Developer...",
     requirements: "React, JavaScript, HTML, CSS",
     postedDate: "2023-10-15",
     status: "Active",
-    website:"https://liradolf.com/"
+    website:"https://www.cgi.com/en"
   },
   {
     id: 2,
-    title: "Frontend Developer",
+    title: "Cloud  Engineer",
     company: "Infosys",
     location: "Bangalore",
     type: "Full-time",
