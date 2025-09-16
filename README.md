@@ -68,3 +68,9 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+### `userName and Password `  admin login and employee 
+Employee Login: employee@example.com / password123
+Admin Login: admin@example.com / admin123
+
+### `mockData.js` new jobs they can applying employee login posting jobs wil be show there 
