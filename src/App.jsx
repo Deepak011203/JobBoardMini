@@ -2,7 +2,16 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/common/Header';
 import Footer from './components/common/Footer';
+import JobCard from './components/common/JobCard';
 import ProtectedRoute from './components/common/ProtectedRoute';
+import LoginForm from './components/auth/LoginForm';
+import RegisterForm from './components/auth/RegisterForm';
+import Dashboard from './components/employee/Dashboard';
+import JobApplication from './components/employee/JobApplication';
+import AppliedJobs from './components/employee/AppliedJobs';
+import AdminDashboard from './components/admin/AdminDashboard';
+import JobForm from './components/admin/JobForm';
+import ApplicationsList from './components/admin/ApplicationList';
 import Home from './pages/Home';
 import Jobs from './pages/Jobs';
 import Login from './pages/Login';
@@ -11,6 +20,7 @@ import EmployeeDashboard from './pages/EmployeeDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import { jobs, users, applications } from './data/mockData';
 import './App.css';
+// import Dashboard from './components/employee/Dashboard';
 
 function App() {
   const [user, setUser] = useState(null);
